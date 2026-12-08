@@ -405,7 +405,7 @@ function content65(r){const c=configFor65(r);if(!c||c.topic65===null)return null
 function section65(r,showPerson=true){const x=content65(r);if(!x)return '';return '<section class="card goldcard"><h2>占問主題與方向解讀</h2><p><b>'+E(x.topic)+'｜'+E(x.direction)+'｜'+E(x.hex)+'</b></p><p>'+E(x.context)+'</p><h3>方向提示</h3><p>'+E(x.focus)+'</p><h3>反思問題</h3><p>'+E(x.question)+'</p>'+(showPerson?'<h3>MBTI 人格反思</h3><p>'+E(x.person)+'</p>':'')+'<h3>行動建議</h3><p>'+E(x.action)+'</p><p class="muted">'+E(x.guard)+'</p></section>'}
 const finishBase65=tradFinish;tradFinish=function(t){if(t.draft.length!==6)return;finishBase65(t);t.result.context65=clean65(cfg65());t.result.type65=state.type;t.history[0]=t.result};
 const basePage65=pages.traditional,baseRead65=pages.read,baseLayers65=layers63,baseHandle65=handle,baseReport65=tradReport,basePersonal65=personal64,baseTools65=pages.tools;
-pages.traditional=()=>settingPanel65()+basePage65();
+pages.traditional=()=>settingPanel65()+basePage65().replace(/<label>占問事項（選填）<\/label><textarea data-field="tradQuestion"[^>]*>[\s\S]*?<\/textarea>/, "");
 tradReport=function(r){return baseReport65(r)+section65(r,false)};
 personal64=function(r,role){return basePersonal65(r,role)+section65(r)};
 pages.read=()=>baseRead65();
